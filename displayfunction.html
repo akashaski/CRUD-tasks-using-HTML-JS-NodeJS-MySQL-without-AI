@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>JavaScript Display Functions Practice</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 2rem auto; line-height: 1.5; }
+    .box { padding: 12px; border: 1px solid #ccc; border-radius: 6px; margin-bottom: 16px; background: #f9f9f9; }
+    button { margin: 4px; padding: 8px 12px; cursor: pointer; }
+  </style>
+</head>
+<body>
+
+  <h2>1. DOM Content Properties</h2>
+  <div class="box">
+    <p id="output-text">Original plain text</p>
+    <p id="output-html">Original HTML area</p>
+    <p id="hidden-demo">Visible text <span style="display:none;">(Hidden CSS text)</span></p>
+    <input type="text" id="input-box" value="Initial input value">
+    <div id="adjacent-target" style="margin-top:8px; color:navy;">[Target Element]</div>
+  </div>
+
+  <button onclick="demoTextContent()">textContent</button>
+  <button onclick="demoInnerHTML()">innerHTML</button>
+  <button onclick="demoInnerText()">innerText vs textContent</button>
+  <button onclick="demoValue()">input.value</button>
+  <button onclick="demoInsertAdjacent()">insertAdjacentHTML()</button>
+  <button onclick="demoOuterHTML()">outerHTML</button>
+
+  <h2>2. Browser Dialog Popups</h2>
+  <button onclick="demoAlert()">alert()</button>
+  <button onclick="demoConfirm()">confirm()</button>
+  <button onclick="demoPrompt()">prompt()</button>
+
+  <h2>3. Developer Console Methods (Press F12)</h2>
+  <button onclick="demoConsoleBasics()">log / warn / error / info</button>
+  <button onclick="demoConsoleTable()">console.table()</button>
+  <button onclick="demoConsoleGroup()">console.group()</button>
+  <button onclick="console.clear()">console.clear()</button>
+
+  <h2>4. Window & Document Methods</h2>
+  <button onclick="window.print()">window.print()</button>
+  <button onclick="demoDocumentWrite()">document.write() (Overwrites Page!)</button>
+
+  <script>
+    // --- 1. DOM CONTENT PROPERTIES ---
+    function demoTextContent() {
+      // Safely inserts plain text (HTML tags will show as literal text)
+      document.getElementById("output-text").textContent = "Updated with textContent! <b>Tags are ignored</b>";
+    }
+
+    function demoInnerHTML() {
+      // Parses and renders actual HTML tags
+      document.getElementById("output-html").innerHTML = "Updated with <strong>innerHTML</strong> and <em>italics</em>!";
+    }
+
+    function demoInnerText() {
+      const el = document.getElementById("hidden-demo");
+      console.log("innerText (respects CSS):", el.innerText);
+      console.log("textContent (includes hidden):", el.textContent);
+      alert("Check Console (F12) to compare innerText vs textContent!");
+    }
+
+    function demoValue() {
+      const input = document.getElementById("input-box");
+      input.value = "Updated via JavaScript!";
+    }
+
+    function demoInsertAdjacent() {
+      const target = document.getElementById("adjacent-target");
+      // Positions: 'beforebegin', 'afterbegin', 'beforeend', 'afterend'
+      target.insertAdjacentHTML("beforeend", " <span>+ Appended!</span>");
+    }
+
+    function demoOuterHTML() {
+      const el = document.getElementById("output-text");
+      if (el) {
+        // Replaces the <p> tag itself with an <h3> tag
+        el.outerHTML = "<h3 style='color:green;'>Replaced entire tag using outerHTML!</h3>";
+      }
+    }
+
+    // --- 2. BROWSER DIALOG POPUPS ---
+    function demoAlert() {
+      window.alert("Hello! This is a standard alert() popup.");
+    }
+
+    function demoConfirm() {
+      const answer = window.confirm("Do you want to proceed?");
+      document.getElementById("output-html").textContent = "confirm() returned: " + answer;
+    }
+
+    function demoPrompt() {
+      const name = window.prompt("Enter your name:", "Developer");
+      if (name !== null) {
+        document.getElementById("output-html").textContent = "Hello, " + name + "!";
+      } else {
+        document.getElementById("output-html").textContent = "User clicked Cancel (returned null).";
+      }
+    }
+
+    // --- 3. CONSOLE METHODS ---
+    function demoConsoleBasics() {
+      console.log("Standard log message");
+      console.info("Informational message");
+      console.warn("Warning: Check your input!");
+      console.error("Error: Something went wrong!");
+    }
+
+    function demoConsoleTable() {
+      const students = [
+        { id: 101, name: "Aarav", course: "BCA" },
+        { id: 102, name: "Priya", course: "BSc CS" },
+        { id: 103, name: "Rohan", course: "MCA" }
+      ];
+      console.table(students);
+    }
+
+    function demoConsoleGroup() {
+      console.group("User Login Debug");
+      console.log("Step 1: Validating email...");
+      console.log("Step 2: Checking password...");
+      console.warn("Step 3: Token expires in 5 mins");
+      console.groupEnd();
+    }
+
+    // --- 4. DOCUMENT WRITE ---
+    function demoDocumentWrite() {
+      // Calling this after page load replaces the entire HTML document
+      document.write("<h2>document.write() wiped the previous page!</h2><p>Refresh the browser to restore.</p>");
+    }
+  </script>
+
+</body>
+</html>
